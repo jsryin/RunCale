@@ -3,6 +3,7 @@ import { Moon, Sun, Timer } from 'lucide-react';
 import { DistancePanel } from './components/DistancePanel';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { PaceTimePanel } from './components/PaceTimePanel';
+import { SeoGuideSection } from './components/SeoGuideSection';
 import { SplitsTable } from './components/SplitsTable';
 import { useRunningCalc } from './hooks/useRunningCalc';
 import { useI18n } from './i18n/I18nContext';
@@ -33,10 +34,15 @@ export function App() {
         {/* 极简顶栏：品牌标识、语言切换与深浅色主题切换 */}
         <header className="mb-5 flex items-center justify-between sm:mb-7">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-500 text-white shadow-sm shadow-orange-500/25">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white shadow-sm shadow-orange-500/25">
               <Timer className="h-5 w-5" />
             </div>
-            <span className="text-lg font-bold tracking-tight">RunCale</span>
+            <div className="flex items-baseline gap-2">
+              <h1 className="text-lg font-bold tracking-tight">RunCale</h1>
+              <span className="hidden text-xs font-medium text-zinc-400 sm:inline dark:text-zinc-500">
+                {t.header.tagline}
+              </span>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
@@ -87,6 +93,9 @@ export function App() {
             />
           </section>
         </main>
+
+        {/* 语义化标准赛事配速参考表、常见问题（SEO & GEO）与多语言导航页脚 */}
+        <SeoGuideSection />
       </div>
     </div>
   );

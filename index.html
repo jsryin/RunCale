@@ -3,13 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-    <title>RunCale</title>
+    <!-- SEO_HEAD_START -->
+    <title>RunCale - 马拉松与跑步配速计算器 | 完赛用时换算与分段配速表</title>
+    <meta name="description" content="免费在线马拉松与跑步配速计算器。支持 5 公里、10 公里、半程马拉松（21.0975km）、全程马拉松（42.195km）及自定义距离的配速、完赛时间、时速（km/h）双向实时换算与 1km/5km 分段计时表。" />
+    <meta name="keywords" content="马拉松配速计算器,跑步配速计算器,半马配速表,全马配速表,马拉松完赛时间计算,配速换算时速,破三配速,破四配速,跑步分段计时,RunCale" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- SEO_HEAD_END -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('runcale-theme');
+          var d = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches);
+          if (d) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="antialiased selection:bg-orange-500/20 selection:text-orange-600 dark:selection:text-orange-400">
-    <div id="root"></div>
+    <div id="root"><!-- SEO_BODY_FALLBACK --></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

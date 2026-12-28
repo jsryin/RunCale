@@ -14,9 +14,27 @@ export interface LocaleOption {
   htmlLang: string;
 }
 
+// 常见问答条目结构
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+// 标准赛事目标配速基准键名
+export type BenchmarkKey =
+  | 'fiveK20'
+  | 'tenK45'
+  | 'tenK50'
+  | 'half130'
+  | 'half200'
+  | 'full300'
+  | 'full330'
+  | 'full400';
+
 // 多语言字典结构定义（编译期强约束，防止漏译）
 export interface Messages {
   header: {
+    tagline: string;
     switchLanguage: string;
     toggleTheme: string;
   };
@@ -41,5 +59,24 @@ export interface Messages {
     pace: string;
     segmentTime: string;
     cumulativeTime: string;
+  };
+  guide: {
+    benchmarksTitle: string;
+    benchmarksSubtitle: string;
+    columns: {
+      event: string;
+      distance: string;
+      targetTime: string;
+      pace: string;
+      speed: string;
+    };
+    events: Record<BenchmarkKey, string>;
+    faqTitle: string;
+    faqSubtitle: string;
+    faqs: readonly FaqItem[];
+  };
+  footer: {
+    summary: string;
+    languagesLabel: string;
   };
 }

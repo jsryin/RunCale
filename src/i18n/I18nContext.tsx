@@ -7,8 +7,10 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { applyDocumentSeo } from '../seo/dom';
 import {
   getHtmlLang,
+  getLocalePath,
   MESSAGES_MAP,
   resolveInitialLocale,
   saveUserLocale,
@@ -23,7 +25,7 @@ interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-// 多语言上下文提供者：管理语言状态、手动切换持久化及 HTML lang 同步
+// 多语言上下文提供者：管理语言状态、URL 路径同步、持久化存储及文档 SEO 元信息更新
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(() => {
     const initial = resolveInitialLocale();
@@ -33,15 +35,32 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     return initial;
   });
 
-  // 用户手动切换语言时更新状态并写入本地存储，刷新页面保持不变
+  // 用户手动切换语言时：更新状态、持久化存储并无刷新同步多语言规范化 URL（/zh、/en、/ja）
   const setLocale = useCallback((nextLocale: Locale) => {
     setLocaleState(nextLocale);
     saveUserLocale(nextLocale);
+
+    if (typeof window !== 'undefined') {
+      const targetPath = getLocalePath(nextLocale);
+      if (window.location.pathname !== targetPath) {
+        const nextUrl = `${targetPath}${window.location.search}${window.location.hash}`;
+        window.history.pushState(null, '', nextUrl);
+      }
+    }
   }, []);
 
-  // 同步更新文档根节点的 lang 属性，优化多平台浏览器字体渲染与无障碍识别
+  // 监听浏览器前进/后退导航，保持 URL 语言路径与界面状态严格同步
   useEffect(() => {
-    document.documentElement.lang = getHtmlLang(locale);
+    const handlePopState = () => {
+      setLocaleState(resolveInitialLocale());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // 语言变更时实时同步文档 lang 属性、SEO 元标签与 JSON-LD 结构化数据
+  useEffect(() => {
+    applyDocumentSeo(locale);
   }, [locale]);
 
   const value = useMemo<I18nContextValue>(

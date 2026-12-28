@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { Flag } from 'lucide-react';
+import { useI18n } from '../i18n/I18nContext';
 import type { SplitItem } from '../types/running';
 import { formatKm } from '../utils/calculator';
 
@@ -17,6 +18,7 @@ export const SplitsTable = memo(function SplitsTable({
   activeStep,
   onChangeStep,
 }: SplitsTableProps) {
+  const { t } = useI18n();
   const canToggleStep = distanceKm > 1;
 
   return (
@@ -61,11 +63,13 @@ export const SplitsTable = memo(function SplitsTable({
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left tabular-nums">
             <thead>
-              <tr className="border-b border-zinc-100 bg-zinc-50/70 text-xs font-medium text-zinc-400 dark:border-zinc-800/80 dark:bg-zinc-800/30 dark:text-zinc-500">
-                <th className="py-3 pl-5 pr-2 font-medium sm:pl-6">里程</th>
-                <th className="px-2 py-3 text-right font-medium">配速</th>
-                <th className="px-2 py-3 text-right font-medium">距离用时</th>
-                <th className="py-3 pl-2 pr-5 text-right font-medium sm:pr-6">累计用时</th>
+              <tr className="whitespace-nowrap border-b border-zinc-100 bg-zinc-50/70 text-xs font-medium text-zinc-400 dark:border-zinc-800/80 dark:bg-zinc-800/30 dark:text-zinc-500">
+                <th className="py-3 pl-5 pr-2 font-medium sm:pl-6">{t.splits.milestone}</th>
+                <th className="px-2 py-3 text-right font-medium">{t.splits.pace}</th>
+                <th className="px-2 py-3 text-right font-medium">{t.splits.segmentTime}</th>
+                <th className="py-3 pl-2 pr-5 text-right font-medium sm:pr-6">
+                  {t.splits.cumulativeTime}
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-100 text-sm dark:divide-zinc-800/60">

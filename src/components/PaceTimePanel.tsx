@@ -1,5 +1,6 @@
 import { memo, useRef, type KeyboardEvent } from 'react';
 import { Lock } from 'lucide-react';
+import { useI18n } from '../i18n/I18nContext';
 import type { CalcDriver, PaceParts, TimeParts } from '../types/running';
 
 interface PaceTimePanelProps {
@@ -44,6 +45,7 @@ export const PaceTimePanel = memo(function PaceTimePanel({
   onAdjustTime,
   onSwitchDriver,
 }: PaceTimePanelProps) {
+  const { t } = useI18n();
   const paceMinRef = useRef<HTMLInputElement>(null);
   const paceSecRef = useRef<HTMLInputElement>(null);
   const timeHourRef = useRef<HTMLInputElement>(null);
@@ -126,7 +128,7 @@ export const PaceTimePanel = memo(function PaceTimePanel({
             onClick={() => onSwitchDriver('pace')}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 transition hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
           >
-            <span>配速</span>
+            <span>{t.paceTime.pace}</span>
             {isPaceActive && <Lock className="h-3.5 w-3.5 text-orange-500" />}
           </button>
           <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-500 tabular-nums dark:bg-zinc-800 dark:text-zinc-400">
@@ -139,7 +141,7 @@ export const PaceTimePanel = memo(function PaceTimePanel({
             ref={paceMinRef}
             type="text"
             inputMode="numeric"
-            aria-label="配速分钟"
+            aria-label={t.paceTime.paceMinutesAria}
             placeholder="0"
             value={pace.minutes}
             onChange={(e) => onPaceChange('minutes', e.target.value)}
@@ -153,7 +155,7 @@ export const PaceTimePanel = memo(function PaceTimePanel({
             ref={paceSecRef}
             type="text"
             inputMode="numeric"
-            aria-label="配速秒数"
+            aria-label={t.paceTime.paceSecondsAria}
             placeholder="00"
             value={pace.seconds}
             onChange={(e) => onPaceChange('seconds', e.target.value)}
@@ -196,11 +198,11 @@ export const PaceTimePanel = memo(function PaceTimePanel({
             onClick={() => onSwitchDriver('time')}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 transition hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
           >
-            <span>用时</span>
+            <span>{t.paceTime.time}</span>
             {isTimeActive && <Lock className="h-3.5 w-3.5 text-orange-500" />}
           </button>
           <span className="text-xs font-medium text-zinc-400 dark:text-zinc-500">
-            时 : 分 : 秒
+            {t.paceTime.timeFormatHint}
           </span>
         </div>
 
@@ -209,7 +211,7 @@ export const PaceTimePanel = memo(function PaceTimePanel({
             ref={timeHourRef}
             type="text"
             inputMode="numeric"
-            aria-label="用时小时"
+            aria-label={t.paceTime.timeHoursAria}
             placeholder="00"
             value={time.hours}
             onChange={(e) => {
@@ -230,7 +232,7 @@ export const PaceTimePanel = memo(function PaceTimePanel({
             ref={timeMinRef}
             type="text"
             inputMode="numeric"
-            aria-label="用时分钟"
+            aria-label={t.paceTime.timeMinutesAria}
             placeholder="00"
             value={time.minutes}
             onChange={(e) => {
@@ -251,7 +253,7 @@ export const PaceTimePanel = memo(function PaceTimePanel({
             ref={timeSecRef}
             type="text"
             inputMode="numeric"
-            aria-label="用时秒数"
+            aria-label={t.paceTime.timeSecondsAria}
             placeholder="00"
             value={time.seconds}
             onChange={(e) => onTimeChange('seconds', e.target.value)}

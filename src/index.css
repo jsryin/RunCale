@@ -6,8 +6,16 @@
 @layer base {
   html {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      "Noto Sans CJK SC", sans-serif;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 日文环境下优先使用各平台原生标准日文字形 */
+  html:lang(ja) {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+      "Segoe UI", Roboto, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+      "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", sans-serif;
   }
 
   /* 全局数字等宽对齐，防止动态计算时布局抖动 */

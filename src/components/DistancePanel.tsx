@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { X } from 'lucide-react';
 import { DISTANCE_PRESETS } from '../constants/presets';
+import { useI18n } from '../i18n/I18nContext';
 
 interface DistancePanelProps {
   distanceInput: string;
@@ -16,19 +17,21 @@ export const DistancePanel = memo(function DistancePanel({
   onDistanceChange,
   onSelectPreset,
 }: DistancePanelProps) {
+  const { t } = useI18n();
+
   return (
     <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-zinc-950/5 transition-colors dark:bg-zinc-900 dark:ring-white/10 sm:p-6">
       {/* 距离数字输入区 */}
       <div className="relative flex items-baseline justify-between gap-3 rounded-2xl bg-zinc-100/80 px-4 py-3.5 transition-all focus-within:bg-white focus-within:ring-2 focus-within:ring-orange-500 dark:bg-zinc-800/70 dark:focus-within:bg-zinc-900">
         <span className="shrink-0 text-sm font-medium text-zinc-500 dark:text-zinc-400">
-          距离
+          {t.distance.label}
         </span>
 
         <div className="flex flex-1 items-baseline justify-end gap-2">
           <input
             type="text"
             inputMode="decimal"
-            aria-label="距离（公里）"
+            aria-label={t.distance.inputAria}
             placeholder="0"
             value={distanceInput}
             onChange={(e) => onDistanceChange(e.target.value)}
@@ -43,7 +46,7 @@ export const DistancePanel = memo(function DistancePanel({
         {distanceInput && (
           <button
             type="button"
-            aria-label="清空距离"
+            aria-label={t.distance.clearAria}
             onClick={() => onDistanceChange('')}
             className="ml-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-200/80 text-zinc-500 transition hover:bg-zinc-300 hover:text-zinc-700 dark:bg-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-600 dark:hover:text-zinc-200"
           >
@@ -58,7 +61,7 @@ export const DistancePanel = memo(function DistancePanel({
           const isActive = Math.abs(distanceKm - preset.value) < 0.0001;
           return (
             <button
-              key={preset.label}
+              key={preset.key}
               type="button"
               onClick={() => onSelectPreset(preset.value)}
               className={`h-10 rounded-xl text-sm font-semibold transition-all active:scale-[0.97] ${
@@ -67,7 +70,7 @@ export const DistancePanel = memo(function DistancePanel({
                   : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200/80 hover:text-zinc-900 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700/80 dark:hover:text-white'
               }`}
             >
-              {preset.label}
+              {t.distance.presets[preset.key]}
             </button>
           );
         })}

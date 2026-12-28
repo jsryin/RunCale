@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* 启用基于 class 的暗色模式切换 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 全局数字等宽对齐，防止动态计算时布局抖动 */
+  input,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 隐藏原生数字输入框上下箭头 */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
